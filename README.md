@@ -1,15 +1,7 @@
-# site
-The new main site - the old launchpad wasn't too great, so I removed a bunch of bloat.
+Hi, I'm Omer and this is my personal website. Feel free to take a look around!
 
-### Attributions
+### Acknowlegements
 
-* Icons from [Feather Icons](https://feathericons.com/)
-* Fonts: Raleway and Montserrat from [Google Fonts](https://fonts.google.com/)
-
-## Colours
-
-* Background: #121317
-* Text: #e1ecff
-* Button: #3d4657
-* Button Hover: #566177
-* Button Interior: #d8dee9
+- Icons from Google's [Material Symbols](https://github.com/google/material-design-icons)
+- GitHub icon from [Material Design Icons](https://github.com/Templarian/MaterialDesign)
+- Fonts: Raleway and Montserrat from [Google Fonts](https://fonts.google.com/)
