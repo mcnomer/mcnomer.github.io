@@ -158,8 +158,14 @@ html {
     --overlay-bg: oklch(39.302% 0.0313 263.076);
     --overlay-bg-hover: oklch(49.166% 0.03799 264.155);
 
-    --project-icon-size: 6rem;
+    --project-icon-size: clamp(3rem, 5.714vw + 1.714rem, 6rem);
+    --ui-btn-size: clamp(2rem, 1.905vw + 1.571rem, 3rem);
 
+    --fs-title: clamp(3rem, 5.714vw + 1.714rem, 6rem);
+    --fs-subtitle: clamp(0.9rem, 1.143vw + 0.643rem, 1.5rem);
+    --fs-h2: clamp(1.1rem, 0.571vw + 0.971rem, 1.4rem);
+    --fs-body: clamp(0.9rem, 0.571vw + 0.771rem, 1.2rem);
+    --fs-image-title: clamp(1.5rem, 2.857vw + 0.857rem, 3rem);
     scrollbar-color: var(--overlay-bg-hover) var(--surface-bg);
 }
 
@@ -167,11 +173,16 @@ body {
     background: var(--surface-bg);
     color: var(--text-primary);
     font-family: var(--font-body);
+    height: 100%;
+    position: relative;
+    font-size: var(--fs-body);
+}
+
+.centre-wrapper {
     display: grid;
     height: 100%;
     place-items: center;
     place-content: center;
-    position: relative;
 }
 
 .corner-deco {
@@ -192,11 +203,11 @@ body {
     fill: #5e81ac;
 }
 
-main {
+main.homepage {
     display: grid;
     grid-template:
-        "title" 1fr
-        "info" 3rem
+        "title" auto
+        "info" min-content
         "projects" 1fr;
     gap: 1rem;
     place-items: center;
@@ -206,19 +217,27 @@ main {
     padding: 0 1rem;
 }
 
+main.gallery {
+    display: grid;
+    grid-template: "title" auto "image-grid" 1fr;
+    /* place-items: start center; */
+    /* place-content: start center; */
+}
+
 .title {
     grid-area: title;
     color: var(--text-accent);
     font-family: var(--font-heading);
-    font-size: clamp(5rem, 10vw, 8rem);
+    font-size: var(--fs-title);
     font-weight: 300;
     text-align: center;
 }
 
-.info {
+.subtitle {
     grid-area: info;
     text-align: center;
-    font-size: 1.5rem;
+    font-size: var(--fs-subtitle);
+    padding: 0 2ch;
 }
 
 .projects-list {
@@ -226,7 +245,7 @@ main {
     width: 100%;
     height: 100%;
     display: grid;
-    grid-template-columns: var(--project-icon-size) minmax(24ch, max-content);
+    grid-template-columns: var(--project-icon-size) auto;
     grid-auto-flow: row;
     place-items: center;
     place-content: center;
@@ -234,20 +253,37 @@ main {
     margin-top: 1.5rem;
 }
 
-.project-link {
-    width: var(--project-icon-size);
-    height: var(--project-icon-size);
-    padding: 1rem;
+.link-button {
+    width: var(--ui-btn-size);
+    height: var(--ui-btn-size);
+    background: var(--overlay-bg);
+    color: var(--surface-bg);
     border-radius: 50%;
-    background: #fff;
     transition: background-color 0.1s ease-in-out;
     box-shadow: 0.2rem 0.2rem 0.5rem #0006;
 }
 
-.project-link > .project-icon {
+button.link-button {
+    border: none;
+}
+
+a.link-button {
+    text-decoration: none;
+}
+
+.link-button:hover {
+    background: var(--overlay-bg-hover);
+}
+
+.link-icon {
     width: 100%;
     height: 100%;
-    color: var(--surface-bg);
+    padding: 20%;
+}
+
+.project-link {
+    width: var(--project-icon-size);
+    height: var(--project-icon-size);
 }
 
 .projects-list > a:nth-of-type(3n + 1) {
@@ -290,7 +326,7 @@ main {
     width: 100%;
 }
 .projects-list .project-desc h2 {
-    font-size: 1.4rem;
+    font-size: var(--fs-h2);
     padding-bottom: 0.5rem;
 }
 
@@ -298,31 +334,17 @@ main {
     position: fixed;
     left: 1.5rem;
     bottom: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-.contacts a {
-    display: block;
-    background: var(--overlay-bg);
-    color: var(--surface-bg);
-    padding: 0.5rem;
-    border-radius: 50%;
-    width: 3rem;
-    height: 3rem;
-    margin: 0.2rem 0;
-    transition: background-color 0.1s ease-in-out;
-    box-shadow: 0.5rem 0.5rem 0.5rem #0003;
-}
-.contacts img {
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+    display: grid;
+    grid-auto-flow: row;
+    gap: 0.5rem;
+    place-items: center;
+    place-content: center;
 }
 
-.contacts a:hover {
-    background: var(--overlay-bg-hover);
+.home-button {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
 }
 
 ::selection {
